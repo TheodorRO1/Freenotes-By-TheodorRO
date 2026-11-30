@@ -1,0 +1,41 @@
+# Project: Freenotes by TheodorRO
+A lightweight, independent personal note-taking app (my own OneNote).
+Files are my own format (.fnotes). Local-first. Syncs to my home server
+over WebDAV (LAST phase). Read SPEC.md at the start of every task.
+
+Target: Surface Pro 5 (i5-7300U, 8 GB RAM), Windows 11, battery-first.
+Shell: PowerShell. Use PowerShell-compatible commands.
+Stack: Tauri v2, React + TypeScript + Vite, TipTap, Zustand, MiniSearch.
+App name "Freenotes", identifier com.theodorro.freenotes.
+"Freenotes by TheodorRO" appears only on the About screen and installer.
+
+Battery/performance (strict):
+- No setInterval or polling. Use events. Pause background work when document.hidden.
+- Debounce autosave (1s). Batch network sync; never sync per keystroke.
+- No dependency over ~100 KB gzipped without asking me first.
+- No animations beyond simple CSS transitions. No rAF loops except while the pen is down.
+- Heavy work (OCR, AI, export) runs only on user action, in a worker.
+- Lazy-load rare modules (ink, OCR, AI, settings).
+- Network is metered LTE: respect "Sync paused" and "Wi-Fi only".
+- Keep Rust code thin. Put logic in TypeScript unless it needs the OS.
+
+Code rules:
+- Small focused changes. Never rewrite files that don't need changing.
+- Files under 200 lines. Strict TypeScript, no `any`.
+- Run the build/type-check before finishing and fix errors.
+- Append one line to PROGRESS.md when a task is done.
+- Ask before deleting files or adding dependencies. Never hardcode secrets.
+- If unsure how an API or library behaves, say so and ask me. Never invent
+  functions, options, or endpoints.
+- Do not build features from later phases unless the task asks for them.
+
+Data safety rules (most important, this is my only copy of my notes):
+- Never lose data. All writes are atomic: temp file in the same folder, then rename.
+- Local filenames are UUIDs. Identity is the id inside the JSON, not the filename.
+- Every file has formatVersion. Preserve unknown fields when reading and
+  writing, so newer versions never lose data.
+- Deleting moves to trash/ first. Permanent delete only after confirmation.
+- Automatic local backups (rotated), plus export to .fnotes and Markdown.
+- Never put .git inside the vault.
+- Secrets (server password, encryption key) go in Windows Credential
+  Manager, never in config files.
