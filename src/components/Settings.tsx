@@ -1,7 +1,8 @@
 import { useAppStore } from '../store';
+import { isTauriAvailable } from '../lib/files';
 
 export function Settings({ onClose }: { onClose: () => void }): JSX.Element {
-  const { syncPaused, wifiOnly, theme, setSyncPaused, setWifiOnly, setTheme } =
+  const { syncPaused, wifiOnly, theme, error, setSyncPaused, setWifiOnly, setTheme } =
     useAppStore();
 
   return (
@@ -12,6 +13,11 @@ export function Settings({ onClose }: { onClose: () => void }): JSX.Element {
           &times;
         </button>
       </header>
+      {error && (
+        <div className="error-banner" role="alert">
+          <span>{error}</span>
+        </div>
+      )}
       <div className="settings-body">
         <div className="toggle">
           <input
@@ -49,6 +55,9 @@ export function Settings({ onClose }: { onClose: () => void }): JSX.Element {
         <div className="about">
           <div className="brand">Freenotes by TheodorRO</div>
           <div className="tagline">Local-first notes. Your files, your format.</div>
+          <div className="storage-label">
+            Storage: {'__TAURI_INTERNALS__' in window ? 'disk' : 'localStorage'}
+          </div>
         </div>
       </div>
     </section>

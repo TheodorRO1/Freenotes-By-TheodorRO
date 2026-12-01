@@ -31,7 +31,7 @@ export interface RawConfig {
 export function isTauriAvailable(): boolean {
   return (
     typeof window !== 'undefined' &&
-    !!(window as unknown as { __TAURI__?: unknown }).__TAURI__
+    '__TAURI_INTERNALS__' in window
   );
 }
 
@@ -85,7 +85,8 @@ export async function readConfig(): Promise<RawConfig> {
     try {
       const raw = localStorage.getItem(LS_CONFIG);
       return raw ? JSON.parse(raw) : {};
-    } catch {
+    } catch (error) {
+      console.error('readConfig error:', error);
       return {};
     }
   }
@@ -97,7 +98,8 @@ export async function readConfig(): Promise<RawConfig> {
   const text = await readTextFile(path);
   try {
     return JSON.parse(text);
-  } catch {
+  } catch (error) {
+    console.error('readConfig parse error:', error);
     return {};
   }
 }

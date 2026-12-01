@@ -26,8 +26,11 @@ const defaultSettings: AppSettings = {
   theme: 'light',
 };
 
-export const useAppStore = create<AppStore>((set, get) => ({
+const defaultError: string | undefined = undefined;
+
+export const useAppStore = create<AppStore & { error: string | undefined }>((set, get) => ({
   ...defaultSettings,
+  error: defaultError,
   initialized: false,
   settingsOpen: false,
 
@@ -44,15 +47,20 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   loadSettings: async () => {
-    await ensureVault();
-    const config = await readConfig();
-    const settings: AppSettings = {
-      syncPaused: config.syncPaused ?? defaultSettings.syncPaused,
-      wifiOnly: config.wifiOnly ?? defaultSettings.wifiOnly,
-      theme: (config.theme ?? defaultSettings.theme) as 'light' | 'dark',
-    };
-    set({ ...settings, initialized: true });
-    document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+    try {
+      await ensureVault();
+      const config = await readConfig();
+      const settings: AppSettings = {
+        syncPaused: config.syncPaused ?? defaultSettings.syncPaused,
+        wifiOnly: config.wifiOnly ?? defaultSettings.wifiOnly,
+        theme: (config.theme ?? defaultSettings.theme) as 'light' | 'dark',
+      };
+      set({ ...settings, initialized: true });
+    } catch (error) {
+      console.error('loadSettings error:', error);
+      set({ error: error instanceof Error ? error.message : String(error) });
+    }
+    document.documentElement.classList.toggle('dark', get().theme === 'dark');
   },
 
   saveSettings: async () => {

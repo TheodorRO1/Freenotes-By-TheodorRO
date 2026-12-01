@@ -21,11 +21,7 @@
       }
     ]
   },
-  "plugins": {
-    "fs": {
-      "scope": ["$LOCALDATA/Freenotes/**"]
-    }
-  },
+  
   "bundle": {
     "active": true,
     "targets": "all",

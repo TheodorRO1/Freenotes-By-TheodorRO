@@ -6,23 +6,38 @@
   "permissions": [
     {
       "identifier": "fs:allow-read-text-file",
-      "allow": [{ "path": "$LOCALDATA/Freenotes/**" }]
+      "allow": [
+        { "path": "$LOCALDATA/Freenotes" },
+        { "path": "$LOCALDATA/Freenotes/**" }
+      ]
     },
     {
       "identifier": "fs:allow-write-text-file",
-      "allow": [{ "path": "$LOCALDATA/Freenotes/**" }]
+      "allow": [
+        { "path": "$LOCALDATA/Freenotes" },
+        { "path": "$LOCALDATA/Freenotes/**" }
+      ]
     },
     {
       "identifier": "fs:allow-mkdir",
-      "allow": [{ "path": "$LOCALDATA/Freenotes/**" }]
+      "allow": [
+        { "path": "$LOCALDATA/Freenotes" },
+        { "path": "$LOCALDATA/Freenotes/**" }
+      ]
     },
     {
       "identifier": "fs:allow-exists",
-      "allow": [{ "path": "$LOCALDATA/Freenotes/**" }]
+      "allow": [
+        { "path": "$LOCALDATA/Freenotes" },
+        { "path": "$LOCALDATA/Freenotes/**" }
+      ]
     },
     {
       "identifier": "fs:allow-rename",
-      "allow": [{ "path": "$LOCALDATA/Freenotes/**" }]
+      "allow": [
+        { "path": "$LOCALDATA/Freenotes" },
+        { "path": "$LOCALDATA/Freenotes/**" }
+      ]
     }
   ]
 }
